@@ -130,221 +130,68 @@
 1. O sistema exibe uma mensagem de erro.
 2. O usuário pode tentar novamente ou recuperar suas credenciais.
 
-# Chamar Elevador
+# Gerenciar e Operar Elevadores
 
-**Função:** Permitir que o usuário chame o elevador utilizando a botoeira externa e selecione o andar desejado.
+**Função:** Permitir que os usuários interajam e configurem os elevadores, incluindo chamadas, configuração de andares, controle de acesso VIP, exibição de informações e monitoramento de carga.
 
-**Atores:** Usuário
+**Atores:** Usuário, Usuário Master, Operador
 
-**Pré-condição:** A botoeira externa está operacional.
+**Pré-condição:** O usuário deve estar autenticado (para configurações) ou ter acesso à botoeira externa.
 
-**Pós-condição:** O elevador é alocado e se desloca até o andar solicitado.
-
-## Fluxo Principal
-
-1. O usuário pressiona a botoeira externa para chamar o elevador.
-2. O sistema registra a chamada e aloca o elevador mais próximo.
-3. O elevador se desloca até o andar e abre as portas.
-4. O usuário entra no elevador e seleciona o andar desejado.
-5. O elevador fecha as portas e se desloca ao destino.
-
-## Fluxo Alternativo
-
-**A1: Se todos os elevadores estiverem ocupados:**
-
-1. O sistema coloca a solicitação em uma fila de espera.
-2. O elevador atende a solicitação assim que estiver disponível.
-
-## Fluxo de Exceção
-
-**E1: Se a botoeira estiver inoperante:**
-
-1. O sistema exibe uma mensagem de erro na botoeira.
-2. O usuário deve procurar outra botoeira ou contatar o suporte.
-
-# Configurar Elevadores por Andar
-
-**Função:** Permitir que o Usuário Master ou Operador configure quais andares cada elevador deve atender.
-
-**Atores:** Usuário Master, Operador
-
-**Pré-condição:** O usuário está autenticado com permissões adequadas.
-
-**Pós-condição:** As configurações são atualizadas no sistema.
+**Pós-condição:** Os elevadores operam de acordo com as ações ou configurações realizadas.
 
 ## Fluxo Principal
 
-1. O usuário acessa a opção "Configurar Elevadores".
-2. O sistema exibe a lista de elevadores e suas configurações atuais.
-3. O usuário seleciona o elevador e define ou modifica os andares atendidos.
-4. O sistema valida as novas configurações.
-5. O sistema salva as configurações e informa o usuário.
+1. **Chamar Elevador**: O usuário utiliza a botoeira externa para chamar o elevador e seleciona o andar desejado.
+2. **Configurar Elevadores por Andar**: O Usuário Master ou Operador acessa a configuração para definir quais andares cada elevador deve atender.
+3. **Acesso VIP**: O usuário, ao selecionar um andar VIP, passa por autenticação para ter o acesso autorizado.
+4. **Exibir Informações no Display**: O elevador atualiza o display com o andar atual e os próximos destinos.
+5. **Monitorar Capacidade de Carga**: O elevador verifica a carga em tempo real, emitindo alertas se a capacidade for excedida, e mantém as portas abertas até que a situação seja normalizada.
 
 ## Fluxo Alternativo
 
-**A1: Se o usuário cancelar a configuração:**
+**A1: Se todos os elevadores estiverem ocupados:**  
+- O sistema coloca a solicitação em uma fila de espera.
 
-1. O sistema descarta as alterações e retorna à tela anterior.
+**A2: Se o usuário não for autorizado a acessar um andar VIP:**  
+- O sistema exibe uma mensagem de acesso negado.
 
-## Fluxo de Exceção
-
-**E1: Se as configurações forem inválidas:**
-
-1. O sistema exibe uma mensagem de erro indicando o problema.
-2. O usuário corrige as configurações e tenta novamente.
-
-# Acesso VIP
-
-**Função:** Autorizar o acesso a andares VIP mediante autenticação especial.
-
-**Atores:** Usuário
-
-**Pré-condição:** O usuário está dentro do elevador e deseja acessar um andar VIP.
-
-**Pós-condição:** O usuário é autorizado ou o acesso é negado.
-
-## Fluxo Principal
-
-1. O usuário seleciona o andar VIP no painel do elevador.
-2. O sistema solicita autenticação adicional.
-3. O usuário realiza a autenticação.
-4. Se autorizado, o elevador adiciona o andar VIP ao destino.
-5. O elevador se desloca até o andar VIP e abre as portas.
-
-## Fluxo Alternativo
-
-**A1: Se o usuário não for autorizado:**
-
-1. O sistema exibe uma mensagem de acesso negado.
-2. O usuário pode selecionar outro andar ou cancelar.
+**A3: Se o display estiver inoperante:**  
+- O sistema registra a falha e notifica a manutenção.
 
 ## Fluxo de Exceção
 
-**E1: Se a autenticação falhar:**
+**E1: Se a botoeira ou configuração falhar:**  
+- O sistema exibe um erro, e o usuário deve tentar novamente ou contatar o suporte.
 
-1. O sistema solicita que o usuário tente novamente.
-2. Se a falha persistir, o acesso é negado.
+**E2: Se o sensor de carga falhar:**  
+- O sistema para o elevador no andar mais próximo e notifica a manutenção.
 
-# Exibir Informações no Display
+# Gerenciar Emergências
 
-**Função:** Exibir o andar atual e as próximas paradas no display interno do elevador.
-
-**Atores:** Elevador
-
-**Pré-condição:** O elevador está operando normalmente.
-
-**Pós-condição:** As informações são exibidas corretamente.
-
-## Fluxo Principal
-
-1. O elevador atualiza o display com o andar atual.
-2. O elevador exibe as próximas paradas conforme os destinos selecionados.
-3. O display é atualizado conforme o elevador se move.
-
-## Fluxo Alternativo
-
-**A1: Se o display estiver inoperante:**
-
-1. O sistema registra a falha e notifica a manutenção.
-2. O elevador continua operando sem exibir as informações.
-
-## Fluxo de Exceção
-
-**E1: Se ocorrer um erro ao atualizar o display:**
-
-1. O sistema tenta atualizar novamente.
-2. Se a falha persistir, o sistema notifica a equipe de suporte.
-
-
-# Executar Procedimento de Incêndio
-
-**Função:** Direcionar todos os elevadores ao térreo e abrir as portas em caso de incêndio.
+**Função:** Executar procedimentos de segurança para proteger os passageiros em caso de incêndio ou outras emergências.
 
 **Atores:** Sistema
 
-**Pré-condição:** Uma situação de incêndio foi identificada.
+**Pré-condição:** Uma situação de emergência (como incêndio) é detectada.
 
-**Pós-condição:** Todos os elevadores estão no térreo com as portas abertas.
-
-## Fluxo Principal
-
-1. O sistema identifica a situação de incêndio.
-2. O sistema envia um comando para todos os elevadores.
-3. Cada elevador interrompe suas operações normais.
-4. Os elevadores se dirigem ao térreo.
-5. As portas dos elevadores se abrem para evacuação.
-
-## Fluxo Alternativo
-
-**A1: Se um elevador estiver vazio:** 
-
-1. O elevador vai diretamente ao térreo e abre as portas.
-
-## Fluxo de Exceção
-
-**E1: Se um elevador não puder se mover:**
-
-1. O sistema notifica os ocupantes sobre a falha.
-2. O sistema alerta a equipe de emergência sobre a localização do elevador.
-
-# Executar Procedimento em Outras Emergências
-
-**Função:** Levar o elevador ao andar mais próximo e abrir as portas em outras situações de emergência.
-
-**Atores:** Sistema
-
-**Pré-condição:** Uma situação de emergência foi detectada.
-
-**Pós-condição:** Os passageiros são evacuados com segurança.
+**Pós-condição:** Os passageiros são evacuados com segurança, e os elevadores permanecem inoperantes até que a situação seja resolvida.
 
 ## Fluxo Principal
 
-1. O sistema identifica uma situação de emergência.
-2. O elevador para no andar mais próximo.
-3. O elevador abre as portas para evacuação.
-4. Após a saída dos passageiros, o elevador permanece inoperante.
+1. **Procedimento de Incêndio**: Todos os elevadores se dirigem ao térreo e abrem as portas para evacuação.
+2. **Procedimento em Outras Emergências**: O elevador para no andar mais próximo e abre as portas, permitindo a evacuação dos passageiros.
 
 ## Fluxo Alternativo
 
-**A1: Se o andar mais próximo não estiver seguro:**
+**A1: Se um elevador estiver vazio durante o procedimento de incêndio:**  
+- O elevador vai diretamente ao térreo.
 
-1. O sistema procura o próximo andar mais seguro.
-2. O elevador abre as portas nesse andar.
-
-## Fluxo de Exceção
-
-**E1: Se o elevador não puder se mover:**
-
-1. O sistema notifica os passageiros e a equipe de emergência.
-2. O sistema aguarda assistência manual.
-
-# Monitorar Capacidade de Carga
-
-**Função:** Monitorar a carga do elevador e emitir um alerta se a capacidade for excedida.
-
-**Atores:** Elevador
-
-**Pré-condição:** O elevador está parado e permite a entrada de usuários.
-
-**Pós-condição:** O elevador só opera se a carga estiver dentro do limite permitido.
-
-## Fluxo Principal
-
-1. O sistema monitora a carga em tempo real.
-2. Se a carga exceder o limite, o elevador emite um aviso sonoro e visual.
-3. O elevador mantém as portas abertas até que a carga seja reduzida.
-4. Quando a carga está dentro do limite, o elevador fecha as portas e opera normalmente.
-
-## Fluxo Alternativo
-
-**A1: Se os usuários não reduzirem a carga:**
-
-1. O elevador continua emitindo o aviso.
-2. O sistema pode notificar a equipe de suporte.
+**A2: Se o andar mais próximo não estiver seguro durante outras emergências:**  
+- O sistema procura o próximo andar mais seguro.
 
 ## Fluxo de Exceção
 
-**E1: Se o sensor de carga falhar:**
+**E1: Se um elevador não puder se mover devido a falha mecânica:**  
+- O sistema notifica os passageiros e a equipe de emergência, aguardando assistência manual.
 
-1. O sistema para o elevador no andar mais próximo.
-2. O sistema notifica a equipe de manutenção.
