@@ -1,1 +1,1 @@
-# Diagramas
+# Diagrama
